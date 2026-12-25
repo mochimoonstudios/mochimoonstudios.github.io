@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><body><script src="logo.js"></script><script src="pixfont.js"></script><script>
+// Builds every brand image; tools read window.OUT (name -> PNG data URL).
+const M = MochiMoon, OUT = {};
+function make(name, w, h, paint) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; paint(x, w, h); OUT[name] = c.toDataURL('image/png'); }
+make('logo-512.png', 512, 512, (x) => M.draw(x, 0, 0, 16));
+make('avatar-1024.png', 1024, 1024, (x, w) => { M.background(x, w, false); M.draw(x, 32, 32, 30); });
+make('apple-touch-icon.png', 180, 180, (x, w) => { M.background(x, w, false); M.draw(x, 10, 10, 5); });
+make('favicon-32.png', 32, 32, (x, w) => { M.draw(x, 0, 0, 1); });
+make('favicon-64.png', 64, 64, (x, w) => { M.draw(x, 0, 0, 2); });
+function wordmark(name, k, light) {
+  const a = PixFont.canvas('MOCHI', k, light ? '#FFF1E8' : '#5E2560', light), b = PixFont.canvas('MOON', k, light ? '#FF9AB8' : '#FF6B9A', light);
+  const L = 32 * k * 0.9, gap = k * 3, w = Math.ceil(L + gap + Math.max(a.width, b.width) + k), h = Math.ceil(L);
+  make(name, w, h, (x) => { M.draw(x, 0, 0, k * 0.9); const ty = (h - a.height - b.height - k * 2) / 2; x.drawImage(a, L + gap, Math.round(ty)); x.drawImage(b, L + gap, Math.round(ty + a.height + k * 2)); });
+}
+wordmark('wordmark-dark-bg.png', 10, true); wordmark('wordmark-light-bg.png', 10, false);
+make('og.png', 1200, 630, (x, w, h) => {
+  M.background(x, Math.max(w, h), false); M.draw(x, 90, 75, 15);
+  x.drawImage(PixFont.canvas('MOCHI', 16, '#FFF1E8'), 640, 170); x.drawImage(PixFont.canvas('MOON', 16, '#FF9AB8'), 640, 330);
+  x.drawImage(PixFont.canvas('COZY LITTLE GAMES', 4, '#FFD27A'), 646, 490);
+});
+</script></body></html>

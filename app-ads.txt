@@ -1,0 +1,3 @@
+# Authorized ad sellers for Mochi Moon apps (IAB app-ads.txt)
+# Replace pub-0000000000000000 with your AdMob publisher ID (AdMob › Settings › Account information), then delete this comment block.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
