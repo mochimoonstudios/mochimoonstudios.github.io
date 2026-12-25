@@ -1,6 +1,6 @@
 /* Mochi Moon logo – original pixel art drawn in code (no image files needed to regenerate).
  * A round, soft mochi that is also the moon: sleepy face, blush, pale craters, two little stars.
- * 32x32 pixel grid with an automatic dark outline (same look as the Flick Gate animals). */
+ * 32x32 pixel grid with an automatic dark outline (same look as the Hurry Home animals). */
 (function () {
   'use strict';
   const N = 32, INK = '#1A1428';
@@ -61,7 +61,7 @@
     }
   }
 
-  /** Night background (rounded square for icons), plum gradient like the Flick Gate sunset sky. */
+  /** Night background (rounded square for icons), plum gradient like the Hurry Home sunset sky. */
   function background(ctx, S, round) {
     const g = ctx.createLinearGradient(0, 0, 0, S);
     g.addColorStop(0, '#2B1B4F'); g.addColorStop(0.6, '#5E2560'); g.addColorStop(1, '#C2486E');
