@@ -13,7 +13,7 @@ Website of **Mochi Moon** – cozy little games. Static HTML, no build step, ser
 | `brand/` | Logo source (`logo.js`, pixel art in code) and `export.mjs` to regenerate `img/` (`node brand/export.mjs`, needs Chrome) |
 
 ## Before going live
-1. Add a contact email to support.html, privacy.html and legal.html (now "coming soon"; App Store review needs a real contact on the Support URL).
+1. ✅ Contact email added (support, privacy, legal).
 2. Fill in the `[…]` fields in legal.html (ask your gestoría about the address).
 3. Put your AdMob publisher ID in `app-ads.txt`.
 4. Add the App Store link to `index.html` and `hurry-home.html` once the game is live.
